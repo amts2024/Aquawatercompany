@@ -13,12 +13,12 @@ const initialState: CategoryState = {
 };
 
 export const fetchCategories = createAsyncThunk('category/fetchCategories', async () => {
-  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:7002'}/category`);
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://water-backend-1-93oe.onrender.com'}/category`);
   return response.json();
 });
 
 export const createCategory = createAsyncThunk('category/createCategory', async (categoryData: any) => {
-  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:7002'}/category`, {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://water-backend-1-93oe.onrender.com'}/category`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(categoryData),

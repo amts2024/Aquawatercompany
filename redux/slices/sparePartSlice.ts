@@ -14,7 +14,7 @@ const initialState: SparePartState = {
 
 export const fetchSpareParts = createAsyncThunk('sparePart/fetchSpareParts', async (_, { rejectWithValue }) => {
   try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:7002'}/spare-parts`);
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://water-backend-1-93oe.onrender.com'}/spare-parts`);
     const data = await response.json();
     if (!response.ok) return rejectWithValue(data.message || 'Failed to fetch');
     return data;
@@ -25,7 +25,7 @@ export const fetchSpareParts = createAsyncThunk('sparePart/fetchSpareParts', asy
 
 export const createSparePart = createAsyncThunk('sparePart/createSparePart', async (partData: any, { rejectWithValue }) => {
   try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:7002'}/spare-parts`, {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://water-backend-1-93oe.onrender.com'}/spare-parts`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(partData),
@@ -44,7 +44,7 @@ export const createSparePart = createAsyncThunk('sparePart/createSparePart', asy
 });
 
 export const deleteSparePart = createAsyncThunk('sparePart/deleteSparePart', async (id: string) => {
-  await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:7002'}/spare-parts/${id}`, {
+  await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://water-backend-1-93oe.onrender.com'}/spare-parts/${id}`, {
     method: 'DELETE',
   });
   return id;
